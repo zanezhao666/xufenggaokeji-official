@@ -3,10 +3,7 @@ import './Navbar.css';
 
 const NAV_ITEMS = [
   { label: '首页', href: '#home' },
-  {
-    label: '企业简介',
-    href: '#about',
-  },
+  { label: '企业简介', href: '#about' },
   { label: '核心业务', href: '#business' },
   { label: '荣誉资质', href: '#honors' },
   { label: '新闻动态', href: '#news' },
@@ -16,7 +13,6 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -37,30 +33,11 @@ export default function Navbar() {
 
         <div className={`navbar-menu${mobileOpen ? ' open' : ''}`}>
           <ul className="navbar-nav">
-            {NAV_ITEMS.map((item, i) => (
-              <li
-                key={item.label}
-                className={`nav-item${item.children ? ' has-dropdown' : ''}${activeDropdown === i ? ' active' : ''}`}
-                onMouseEnter={() => item.children && setActiveDropdown(i)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label} className="nav-item">
                 <a href={item.href} className="nav-link">
                   {item.label}
-                  {item.children && (
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                      <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  )}
                 </a>
-                {item.children && (
-                  <div className={`dropdown${activeDropdown === i ? ' show' : ''}`}>
-                    {item.children.map((child) => (
-                      <a key={child.label} href={child.href} className="dropdown-item">
-                        {child.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
               </li>
             ))}
           </ul>
